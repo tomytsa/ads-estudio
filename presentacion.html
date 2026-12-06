@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Solutions · Sistema de seguimiento LEC · Entropix</title>
+<style>
+  :root { --ink: #16202e; --muted: #5a6577; --accent: #2d4a9a; --soft: #e8edf8; --line: #d5dbe6; --warm: #b4532a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0e1420; font: 18px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+  .deck { height: 100%; display: grid; place-items: center; }
+  .slide { display: none; width: min(96vw, calc(94vh * 16 / 9)); aspect-ratio: 16 / 9; background: #fff; border-radius: 10px; padding: 4.2% 5.5%; position: relative; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4); font-size: clamp(12px, 1.6vw, 26px); }
+  .slide.on { display: flex; flex-direction: column; }
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .7em; margin-bottom: .4em; }
+  h1 { font-size: 2.3em; line-height: 1.08; margin: 0 0 .35em; letter-spacing: -.01em; }
+  h2 { font-size: 1.55em; line-height: 1.12; margin: 0 0 .6em; }
+  p { margin: 0 0 .6em; }
+  ul { margin: 0; padding-left: 1.1em; } li { margin: .22em 0; }
+  .muted { color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6em; flex: 1; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; }
+  .box { background: var(--soft); border-radius: 8px; padding: .7em .9em; }
+  .box b { color: var(--accent); }
+  .big { font-size: 1.25em; }
+  .foot { position: absolute; left: 5.5%; right: 5.5%; bottom: 3%; display: flex; justify-content: space-between; font-size: .55em; color: var(--muted); border-top: 1px solid var(--line); padding-top: .5em; }
+  table { border-collapse: collapse; width: 100%; font-size: .78em; }
+  td, th { border-bottom: 1px solid var(--line); padding: .35em .5em; text-align: left; vertical-align: top; }
+  th { color: var(--accent); }
+  .title { justify-content: center; background: linear-gradient(135deg, #fff 60%, var(--soft)); }
+  .title h1 { font-size: 2.8em; max-width: 80%; }
+  .tag { display: inline-block; background: var(--accent); color: #fff; border-radius: 4px; padding: .05em .45em; font-size: .75em; margin-right: .3em; }
+  svg { width: 100%; height: auto; flex: 1; }
+  svg text { font-family: system-ui, sans-serif; }
+  .nav { position: fixed; bottom: 10px; right: 14px; color: #9fb0cc; font-size: 13px; }
+  .notes { display: none; }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; height: auto; }
+    .deck { display: block; }
+    .slide { display: flex !important; flex-direction: column; width: 1280px; height: 720px; aspect-ratio: auto; border-radius: 0; box-shadow: none; page-break-after: always; font-size: 21px; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide title on">
+  <div class="kicker">TP anual · Análisis de Sistemas de Información · K2151 · 2026</div>
+  <h1>Sistema de seguimiento y reporte del régimen LEC</h1>
+  <p class="big muted">Entropix S.R.L. · análisis de Matrix Solutions S.A. · Grupo 6</p>
+  <p class="muted" style="font-size:.75em;margin-top:1.4em">Integrantes del Grupo 6 (completar antes de exponer)</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Contexto</div>
+  <h2>Entropix y el Régimen de Economía del Conocimiento</h2>
+  <div class="cols">
+    <div>
+      <p>Empresa de <b>desarrollo de software a medida</b> y servicios tecnológicos, con Sistema de Gestión de la Calidad.</p>
+      <p>Beneficiaria de la <b>Ley 27.506</b> (mod. 27.570, Decreto 1034/2020).</p>
+    </div>
+    <div class="box">
+      <p><b>Lo que exige el régimen</b></p>
+      <ul><li>Acreditación <b>anual</b> del cumplimiento</li><li>Revalidación <b>bienal</b> para seguir en el régimen</li><li>Auditorías y requerimientos <b>en cualquier momento</b></li><li>Información de personal, remuneraciones, facturación, proyectos y actividades</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span>Matrix Solutions S.A.</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hito 1 · Reconocimiento</div>
+  <h2>El mandato</h2>
+  <p class="big">Analizar cómo se genera y consolida la información que exige el régimen para <b>definir el alcance de un sistema de seguimiento mensual y generación de reportes</b> para la revalidación periódica, identificando las áreas, procesos y fuentes a relevar.</p>
+  <div class="cols3" style="margin-top:1em">
+    <div class="box"><b>Sponsor</b><br>Ing. Ramiro Ferrero, Director General</div>
+    <div class="box"><b>Áreas clave</b><br>Operaciones, Gestión de Talento, Administración y Finanzas, Calidad y Procesos</div>
+    <div class="box"><b>Fuente de apoyo</b><br>Comercial: origen y contexto de cada proyecto o servicio</div>
+  </div>
+  <div class="foot"><span>Informe de Reconocimiento aprobado por la Dirección</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hito 2 · Relevamiento</div>
+  <h2>Cómo relevamos</h2>
+  <div class="cols">
+    <ul>
+      <li><b>Documentación institucional</b>: Manual de Calidad, organigrama, mapa de procesos, contexto de la organización, definición de puestos</li>
+      <li><b>Reunión con el Director</b> (14/5/2026), entrevista abierta, con minuta</li>
+      <li><b>Normativa</b>: Ley 27.506, 27.570 y Decreto 1034/2020</li>
+      <li><b>12 entrevistas dirigidas</b> en 5 gerencias, con guía por rol y segunda vuelta ante respuestas divergentes</li>
+    </ul>
+    <div class="box">
+      <p><b>Ejes de indagación</b></p>
+      <ul><li>Cómo fluye la información entre áreas</li><li>Dónde están los retrasos y reprocesos</li><li>Qué se reconstruye a mano</li><li>Qué indicadores anticipan un incumplimiento</li><li>Qué datos son críticos y quién los valida</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span>Matrix Solutions S.A.</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Diagnóstico</div>
+  <h2>Lo que encontramos</h2>
+  <div class="cols">
+    <ul>
+      <li>Información <b>dispersa</b> en Redmine, Tango, RRHH+, legajos y planillas</li>
+      <li>Calidad y Procesos <b>reconstruye a mano</b> cada presentación</li>
+      <li>El <b>control mensual</b> no existe como entregable</li>
+      <li><b>Ajustes retroactivos</b> (notas de crédito, nómina) sin aviso a Calidad</li>
+      <li>Inconsistencias resueltas <b>sin registro</b>: la trazabilidad sale de mails y versiones de planillas</li>
+    </ul>
+    <div class="box big" style="align-self:center">Lo más costoso no es armar el informe: es asegurar que la información sea consistente y se pueda rastrear.<br><span class="muted" style="font-size:.7em">Síntesis de la entrevista con Calidad y Procesos (HU-10)</span></div>
+  </div>
+  <div class="foot"><span>Matrix Solutions S.A.</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hito 2 · Procesos de negocio</div>
+  <h2>Procesos que generan la información del régimen</h2>
+  <table>
+    <tr><th>Proceso</th><th>Tipo</th><th>Qué aporta</th></tr>
+    <tr><td>Gestión de Proyectos de Desarrollo</td><td>Operativo</td><td>Evidencia técnica y dedicación del personal (Redmine, Ficha de Proyecto)</td></tr>
+    <tr><td>Gestión de Servicios de Desarrollo</td><td>Operativo</td><td>Asignación de cada integrante con rol y horas</td></tr>
+    <tr><td>Gestión de Talento</td><td>Apoyo</td><td>Legajos y atributos que pide el régimen (provincia, género, discapacidad, primer empleo)</td></tr>
+    <tr><td>Gestión Administrativa y Financiera</td><td>Apoyo</td><td>Facturación vinculada a proyecto y nómina consolidada</td></tr>
+    <tr><td>Gestión de Calidad</td><td>Apoyo</td><td>Consolida, cruza y presenta; guarda el respaldo para auditorías</td></tr>
+    <tr><td>Gestión Comercial</td><td>Apoyo</td><td>Alta del proyecto o servicio y condiciones contractuales</td></tr>
+  </table>
+  <div class="foot"><span>Para cada uno: entradas, actividades, salidas y controles</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hito 2 · Requerimientos</div>
+  <h2>Qué tiene que hacer el sistema</h2>
+  <div class="cols">
+    <div><p><b>Funcionales</b></p><ul>
+      <li>REQ-01 Trazabilidad e integración de fuentes</li><li>REQ-02 Historial de modificaciones</li><li>REQ-03 Alertas e indicadores preventivos</li><li>REQ-04 Registro del flujo de clasificación</li><li>REQ-05 Generación de reportes</li><li>REQ-06 Control de calidad de los datos</li><li>REQ-07 Panel de seguimiento</li></ul></div>
+    <div><p><b>No funcionales</b></p><ul>
+      <li>RNF-01 Seguridad y confidencialidad (ISO 27001)</li><li>RNF-02 Inalterabilidad de los registros</li><li>RNF-03 Conservación de la información</li><li>RNF-04 Facilidad de uso para no técnicos</li><li>RNF-05 Convivencia con Redmine, Tango y RRHH+</li><li>RNF-06 Disponibilidad en cierres y presentaciones</li></ul></div>
+  </div>
+  <div class="foot"><span>De una lógica reactiva a una preventiva</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hito 3 · Casos de uso</div>
+  <h2>Alta con clasificación LEC y DDJJ bienal</h2>
+  <svg viewBox="0 0 1000 380" role="img" aria-label="Diagrama de casos de uso">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5a6577"/></marker></defs>
+    <rect x="170" y="5" width="660" height="370" rx="10" fill="none" stroke="#d5dbe6" stroke-width="2"/>
+    <g font-size="15" text-anchor="middle" fill="#16202e">
+      <g stroke="#2d4a9a" stroke-width="2" fill="#e8edf8">
+        <ellipse cx="320" cy="55" rx="120" ry="26"/><ellipse cx="320" cy="140" rx="120" ry="26"/><ellipse cx="320" cy="225" rx="120" ry="26"/><ellipse cx="320" cy="315" rx="120" ry="26"/>
+        <ellipse cx="640" cy="55" rx="130" ry="26"/><ellipse cx="640" cy="140" rx="120" ry="26"/><ellipse cx="640" cy="225" rx="120" ry="26"/><ellipse cx="640" cy="315" rx="120" ry="26"/>
+      </g>
+      <text x="320" y="60">CU-01 Registrar alta</text><text x="320" y="145">CU-02 Validar documentación</text><text x="320" y="230">CU-03 Cargar atributos</text><text x="320" y="320">CU-04 Clasificar código LEC</text>
+      <text x="640" y="60">CU-07 Generar DDJJ bienal</text><text x="640" y="145">CU-08 Consolidar bienio</text><text x="640" y="230">CU-09 Verificar completitud</text><text x="640" y="320">CU-10 Exportar formato oficial</text>
+      <g stroke="#5a6577" stroke-dasharray="6 4" fill="none" marker-end="url(#ar)" stroke-width="1.6">
+        <path d="M300,81 L300,114"/><path d="M345,81 C400,120 400,180 345,199"/><path d="M320,251 L320,289"/>
+        <path d="M640,81 L640,114"/><path d="M700,78 C770,120 770,180 700,203"/>
+      </g>
+      <g font-size="12" fill="#5a6577"><text x="262" y="102">«include»</text><text x="425" y="160">«include»</text><text x="270" y="275">«include»</text><text x="585" y="102">«include»</text><text x="805" y="160">«include»</text></g>
+      <g font-size="14" font-weight="600"><text x="85" y="120">Gestor de</text><text x="85" y="137">Talento</text><text x="85" y="320">Gestor de</text><text x="85" y="337">Nómina</text><text x="915" y="80">Gestor de</text><text x="915" y="97">Calidad</text><text x="915" y="250">Director</text></g>
+      <g stroke="#16202e" stroke-width="1.5"><line x1="130" y1="115" x2="200" y2="60"/><line x1="130" y1="320" x2="200" y2="315"/><line x1="870" y1="80" x2="770" y2="58"/><line x1="880" y1="245" x2="740" y2="70"/><line x1="880" y1="95" x2="760" y2="310"/></g>
+    </g>
+  </svg>
+  <p class="muted" style="font-size:.6em">También: CU-05 Registrar observación por faltantes «extend» CU-02 · CU-06 Notificar alta a Administración «extend» CU-04. Nota: CU-10 pasa a tratarse como CU independiente, como sugirió el docente.</p>
+  <div class="foot"><span>Especificados: CU-01, CU-04 y CU-07</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hito 4 · Historias de usuario</div>
+  <h2>Las mismas necesidades, en 13 historias</h2>
+  <div class="cols3">
+    <div class="box"><b>E1 · Registro y clasificación</b><br>Alta, atributos del régimen, faltantes, novedad a Nómina, código con vigencia y fundamento, cambio sin perder el anterior<br><span class="tag">HU-01 a 06</span></div>
+    <div class="box"><b>E2 · Control mensual</b><br>Revisión mensual de legajos y clasificaciones; cada desvío con responsable y fecha<br><span class="tag">HU-07, 08</span></div>
+    <div class="box"><b>E3 · DDJJ del bienio</b><br>Iniciar y ver faltantes, revisar totales hasta el legajo, estados y versiones<br><span class="tag">HU-09 a 13</span></div>
+  </div>
+  <p style="margin-top:1em" class="big">“Como Gestor de Nómina, quiero registrar el código de actividad con su vigencia, fundamento y respaldo, para que la nómina refleje la actividad real y pueda justificarse ante una auditoría.”</p>
+  <div class="foot"><span>Card · Conversation · Confirmation, estimación en puntos 1-2-3-5-8</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hito 5 · Modelado de información</div>
+  <h2>DFD nivel 1</h2>
+  <svg viewBox="0 0 1000 400" role="img" aria-label="DFD de nivel 1"><defs><marker id="a2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16202e"/></marker></defs><g font-size="14" text-anchor="middle" fill="#16202e"><rect x="10" y="40" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="75.0" y="65">Gestor de Talento</text><rect x="10" y="270" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="75.0" y="295">Gestor de Nómina</text><rect x="290" y="350" width="150" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="365.0" y="375">Adm. y Finanzas</text><rect x="860" y="30" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="925.0" y="55">Gestor de Calidad</text><rect x="860" y="170" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="925.0" y="187">Entidad</text><text x="925.0" y="203">Reguladora</text><rect x="860" y="320" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="925.0" y="345">Director</text><circle cx="220" cy="90" r="44" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="220" y="87" font-size="12.5">P1 Registrar</text><text x="220" y="103" font-size="12.5">alta y atributos</text><circle cx="220" cy="290" r="44" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="220" y="287" font-size="12.5">P2 Clasificar</text><text x="220" y="303" font-size="12.5">actividad LEC</text><circle cx="520" cy="62" r="44" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="520" y="59" font-size="12.5">P4 Verificar</text><text x="520" y="75" font-size="12.5">completitud</text><circle cx="545" cy="320" r="44" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="545" y="317" font-size="12.5">P3 Procesar</text><text x="545" y="333" font-size="12.5">remuneraciones</text><circle cx="720" cy="190" r="48" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="720" y="187" font-size="12.5">P5 Generar</text><text x="720" y="203" font-size="12.5">DDJJ bienal</text><circle cx="720" cy="345" r="40" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="720" y="342" font-size="12.5">P6 Visualizar</text><text x="720" y="358" font-size="12.5">estado</text><path d="M470,175 H330 V203 H470 M360,175 V203" fill="none" stroke="#16202e" stroke-width="1.6"/><text x="345" y="194" font-size="12">D1</text><text x="366" y="194" font-size="12" text-anchor="start">Legajos</text><path d="M480,245 H330 V273 H480 M360,245 V273" fill="none" stroke="#16202e" stroke-width="1.6"/><text x="345" y="264" font-size="12">D2</text><text x="366" y="264" font-size="12" text-anchor="start">Clasificaciones</text><path d="M650,236 H500 V264 H650 M530,236 V264" fill="none" stroke="#16202e" stroke-width="1.6"/><text x="515" y="255" font-size="12">D3</text><text x="536" y="255" font-size="12" text-anchor="start">Remuneraciones</text><path d="M860,262 H730 V290 H860 M760,262 V290" fill="none" stroke="#16202e" stroke-width="1.6"/><text x="745" y="281" font-size="12">D4</text><text x="766" y="281" font-size="12" text-anchor="start">DDJJ</text><path d="M140,52 C160,52 170,60 180,70" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="150" y="40" font-size="10.5" fill="#5a6577" text-anchor="middle">Alta_Personal</text><path d="M182,112 C165,110 150,90 140,78" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="120" y="104" font-size="10.5" fill="#5a6577" text-anchor="end">Faltantes_Documentales</text><path d="M245,126 C270,160 300,175 330,182" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M335,203 C300,230 275,250 255,262" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M140,290 L176,290" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="12" y="326" font-size="10.5" fill="#5a6577" text-anchor="start">Clasificacion_Informada</text><path d="M262,280 C290,270 310,262 330,258" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M245,326 C265,345 280,358 290,364" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="228" y="356" font-size="10.5" fill="#5a6577" text-anchor="end">Notificacion_Alta</text><path d="M440,362 C470,355 490,345 505,338" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="485" y="394" font-size="10.5" fill="#5a6577" text-anchor="middle">Novedades_Salariales</text><path d="M552,276 L560,264" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M430,175 C450,140 470,110 490,95" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M860,44 C760,40 640,44 564,52" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="700" y="32" font-size="10.5" fill="#5a6577" text-anchor="middle">Criterios_Revision</text><path d="M564,72 C660,78 780,70 860,60" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="700" y="90" font-size="10.5" fill="#5a6577" text-anchor="middle">Reporte_Faltantes</text><path d="M470,182 C560,180 620,182 672,186" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M420,245 C520,212 620,204 674,200" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M640,236 C660,228 675,222 684,218" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M745,232 L752,262" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M890,70 C850,110 790,140 762,160" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="880" y="118" font-size="10.5" fill="#5a6577" text-anchor="end">Orden_Consolidacion</text><path d="M768,198 L860,195" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="815" y="215" font-size="10.5" fill="#5a6577" text-anchor="middle">DDJJ_Formato_Oficial</text><path d="M738,145 C780,110 840,80 870,70" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M745,290 L735,306" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M860,330 L760,338" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="810" y="322" font-size="10.5" fill="#5a6577" text-anchor="middle">Solicitud_Estado</text><path d="M760,354 L860,354" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="810" y="372" font-size="10.5" fill="#5a6577" text-anchor="middle">Panel_Metricas</text></g></svg>
+  <p class="muted" style="font-size:.6em">Esquema de lectura: el diagrama oficial está en el Hito 5. P5 cruza D1, D2 y D3 por Nro_Legajo, guarda en D4 y emite el formato oficial.</p>
+  <div class="foot"><span>6 entidades · 6 procesos · 4 demoras · balanceado con DC y TE</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Hito 5 · Datos</div>
+  <h2>Diccionario de datos y DER</h2>
+  <div class="cols">
+    <div>
+      <p><b>Nro_Legajo</b> integra legajos, clasificaciones y remuneraciones.</p>
+      <ul>
+        <li>LEGAJO 1:1 ATRIBUTO_REGULATORIO</li>
+        <li>LEGAJO 1:N CLASIFICACION_LEC ← PROYECTO_SERVICIO</li>
+        <li>LEGAJO 1:N LIQUIDACION_MENSUAL</li>
+        <li>DECLARACION_JURADA 1:N DETALLE_EMPLEADO_PROMOVIDO</li>
+        <li>DECLARACION_JURADA <b>recursiva</b>: anterior / rectificativas</li>
+      </ul>
+    </div>
+    <div class="box">
+      <p><b>Ejemplo del DD</b></p>
+      <p style="font-family:ui-monospace,Consolas,monospace;font-size:.8em;line-height:1.35">Declaracion_Jurada (ED)<br>&nbsp; Periodo_Bienio<br>&nbsp; Fecha_Generacion<br>&nbsp; Masa_Salarial_Total<br>&nbsp; Dotacion_Promedio<br>&nbsp; Detalle_Empleado_Promovido *(1,n)</p>
+      <p style="font-size:.8em">Desde cada valor declarado se llega a la clasificación y al legajo que lo originan.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Matrix Solutions S.A.</span><span>11</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Consolidación</div>
+  <h2>Cada problema tiene su respuesta en el modelo</h2>
+  <table>
+    <tr><th>Punto crítico relevado</th><th>Cómo lo resuelve el modelo</th></tr>
+    <tr><td>Altas comunicadas por avisos informales</td><td>P1 guarda el legajo en D1; P2 lo toma como pendiente y notifica a Administración y Finanzas</td></tr>
+    <tr><td>Ajustes retroactivos sin aviso</td><td>D4 conserva cada DDJJ emitida; las rectificativas quedan vinculadas a la original</td></tr>
+    <tr><td>Control mensual inexistente</td><td>P4 verifica la completitud de D1 con los criterios de Calidad y emite el reporte de faltantes</td></tr>
+    <tr><td>Consistencia manual entre áreas</td><td>P5 cruza D1, D2 y D3 automáticamente ante la orden de consolidación</td></tr>
+    <tr><td>Estado de las declaraciones desconocido</td><td>P6 muestra al Director dotación, masa salarial y estado de presentación</td></tr>
+  </table>
+  <p style="margin-top:.8em" class="big">De una consolidación <b>reactiva y manual</b> a un control <b>preventivo y continuo</b>. ¿Preguntas?</p>
+  <div class="foot"><span>Problema → requerimiento → proceso → CU/HU → DFD → DER</span><span>12</span></div>
+</section>
+
+</div>
+<div class="nav">← → para moverse · P para imprimir a PDF</div>
+<script>
+  const S = [...document.querySelectorAll(".slide")];
+  let i = Math.max(0, Math.min(S.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function show(n) { i = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, k) => s.classList.toggle("on", k === i)); history.replaceState(null, "", "#" + (i + 1)); }
+  document.addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === "Home") show(0); if (e.key === "End") show(S.length - 1);
+    if (e.key.toLowerCase() === "p") window.print();
+  });
+  document.addEventListener("click", e => { if (e.target.closest("a")) return; show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+  show(i);
+</script>
+</body>
+</html>
