@@ -31,6 +31,8 @@
   .tag { display: inline-block; background: var(--accent); color: #fff; border-radius: 4px; padding: .05em .45em; font-size: .75em; margin-right: .3em; }
   svg { width: 100%; height: auto; flex: 1; }
   svg text { font-family: system-ui, sans-serif; }
+  img.diag { display: block; width: 100%; flex: 1; min-height: 0; object-fit: contain; }
+  .cols img.diag { max-height: 62vh; }
   .nav { position: fixed; bottom: 10px; right: 14px; color: #9fb0cc; font-size: 13px; }
   .notes { display: none; }
   @media print {
@@ -144,26 +146,8 @@
 <section class="slide">
   <div class="kicker">Hito 3 · Casos de uso</div>
   <h2>Alta con clasificación LEC y DDJJ bienal</h2>
-  <svg viewBox="0 0 1000 380" role="img" aria-label="Diagrama de casos de uso">
-    <defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5a6577"/></marker></defs>
-    <rect x="170" y="5" width="660" height="370" rx="10" fill="none" stroke="#d5dbe6" stroke-width="2"/>
-    <g font-size="15" text-anchor="middle" fill="#16202e">
-      <g stroke="#2d4a9a" stroke-width="2" fill="#e8edf8">
-        <ellipse cx="320" cy="55" rx="120" ry="26"/><ellipse cx="320" cy="140" rx="120" ry="26"/><ellipse cx="320" cy="225" rx="120" ry="26"/><ellipse cx="320" cy="315" rx="120" ry="26"/>
-        <ellipse cx="640" cy="55" rx="130" ry="26"/><ellipse cx="640" cy="140" rx="120" ry="26"/><ellipse cx="640" cy="225" rx="120" ry="26"/><ellipse cx="640" cy="315" rx="120" ry="26"/>
-      </g>
-      <text x="320" y="60">CU-01 Registrar alta</text><text x="320" y="145">CU-02 Validar documentación</text><text x="320" y="230">CU-03 Cargar atributos</text><text x="320" y="320">CU-04 Clasificar código LEC</text>
-      <text x="640" y="60">CU-07 Generar DDJJ bienal</text><text x="640" y="145">CU-08 Consolidar bienio</text><text x="640" y="230">CU-09 Verificar completitud</text><text x="640" y="320">CU-10 Exportar formato oficial</text>
-      <g stroke="#5a6577" stroke-dasharray="6 4" fill="none" marker-end="url(#ar)" stroke-width="1.6">
-        <path d="M300,81 L300,114"/><path d="M345,81 C400,120 400,180 345,199"/><path d="M320,251 L320,289"/>
-        <path d="M640,81 L640,114"/><path d="M700,78 C770,120 770,180 700,203"/>
-      </g>
-      <g font-size="12" fill="#5a6577"><text x="262" y="102">«include»</text><text x="425" y="160">«include»</text><text x="270" y="275">«include»</text><text x="585" y="102">«include»</text><text x="805" y="160">«include»</text></g>
-      <g font-size="14" font-weight="600"><text x="85" y="120">Gestor de</text><text x="85" y="137">Talento</text><text x="85" y="320">Gestor de</text><text x="85" y="337">Nómina</text><text x="915" y="80">Gestor de</text><text x="915" y="97">Calidad</text><text x="915" y="250">Director</text></g>
-      <g stroke="#16202e" stroke-width="1.5"><line x1="130" y1="115" x2="200" y2="60"/><line x1="130" y1="320" x2="200" y2="315"/><line x1="870" y1="80" x2="770" y2="58"/><line x1="880" y1="245" x2="740" y2="70"/><line x1="880" y1="95" x2="760" y2="310"/></g>
-    </g>
-  </svg>
-  <p class="muted" style="font-size:.6em">También: CU-05 Registrar observación por faltantes «extend» CU-02 · CU-06 Notificar alta a Administración «extend» CU-04. Nota: CU-10 pasa a tratarse como CU independiente, como sugirió el docente.</p>
+  <img class="diag" src="img/tp-cu.jpg" alt="Diagrama de casos de uso del Hito 3">
+  <p class="muted" style="font-size:.6em">También: CU-05 Registrar observación por faltantes «extend» CU-02 · CU-06 Notificar alta a Administración «extend» CU-04. En el diagrama del Hito 3, CU-10 está como «include» de CU-08; el docente sugirió tratarlo como CU independiente.</p>
   <div class="foot"><span>Especificados: CU-01, CU-04 y CU-07</span><span>8</span></div>
 </section>
 
@@ -182,8 +166,8 @@
 <section class="slide">
   <div class="kicker">Hito 5 · Modelado de información</div>
   <h2>DFD nivel 1</h2>
-  <svg viewBox="0 0 1000 400" role="img" aria-label="DFD de nivel 1"><defs><marker id="a2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16202e"/></marker></defs><g font-size="14" text-anchor="middle" fill="#16202e"><rect x="10" y="40" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="75.0" y="65">Gestor de Talento</text><rect x="10" y="270" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="75.0" y="295">Gestor de Nómina</text><rect x="290" y="350" width="150" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="365.0" y="375">Adm. y Finanzas</text><rect x="860" y="30" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="925.0" y="55">Gestor de Calidad</text><rect x="860" y="170" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="925.0" y="187">Entidad</text><text x="925.0" y="203">Reguladora</text><rect x="860" y="320" width="130" height="40" fill="#fff" stroke="#16202e" stroke-width="1.6"/><text x="925.0" y="345">Director</text><circle cx="220" cy="90" r="44" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="220" y="87" font-size="12.5">P1 Registrar</text><text x="220" y="103" font-size="12.5">alta y atributos</text><circle cx="220" cy="290" r="44" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="220" y="287" font-size="12.5">P2 Clasificar</text><text x="220" y="303" font-size="12.5">actividad LEC</text><circle cx="520" cy="62" r="44" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="520" y="59" font-size="12.5">P4 Verificar</text><text x="520" y="75" font-size="12.5">completitud</text><circle cx="545" cy="320" r="44" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="545" y="317" font-size="12.5">P3 Procesar</text><text x="545" y="333" font-size="12.5">remuneraciones</text><circle cx="720" cy="190" r="48" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="720" y="187" font-size="12.5">P5 Generar</text><text x="720" y="203" font-size="12.5">DDJJ bienal</text><circle cx="720" cy="345" r="40" fill="#e8edf8" stroke="#2d4a9a" stroke-width="2"/><text x="720" y="342" font-size="12.5">P6 Visualizar</text><text x="720" y="358" font-size="12.5">estado</text><path d="M470,175 H330 V203 H470 M360,175 V203" fill="none" stroke="#16202e" stroke-width="1.6"/><text x="345" y="194" font-size="12">D1</text><text x="366" y="194" font-size="12" text-anchor="start">Legajos</text><path d="M480,245 H330 V273 H480 M360,245 V273" fill="none" stroke="#16202e" stroke-width="1.6"/><text x="345" y="264" font-size="12">D2</text><text x="366" y="264" font-size="12" text-anchor="start">Clasificaciones</text><path d="M650,236 H500 V264 H650 M530,236 V264" fill="none" stroke="#16202e" stroke-width="1.6"/><text x="515" y="255" font-size="12">D3</text><text x="536" y="255" font-size="12" text-anchor="start">Remuneraciones</text><path d="M860,262 H730 V290 H860 M760,262 V290" fill="none" stroke="#16202e" stroke-width="1.6"/><text x="745" y="281" font-size="12">D4</text><text x="766" y="281" font-size="12" text-anchor="start">DDJJ</text><path d="M140,52 C160,52 170,60 180,70" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="150" y="40" font-size="10.5" fill="#5a6577" text-anchor="middle">Alta_Personal</text><path d="M182,112 C165,110 150,90 140,78" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="120" y="104" font-size="10.5" fill="#5a6577" text-anchor="end">Faltantes_Documentales</text><path d="M245,126 C270,160 300,175 330,182" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M335,203 C300,230 275,250 255,262" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M140,290 L176,290" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="12" y="326" font-size="10.5" fill="#5a6577" text-anchor="start">Clasificacion_Informada</text><path d="M262,280 C290,270 310,262 330,258" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M245,326 C265,345 280,358 290,364" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="228" y="356" font-size="10.5" fill="#5a6577" text-anchor="end">Notificacion_Alta</text><path d="M440,362 C470,355 490,345 505,338" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="485" y="394" font-size="10.5" fill="#5a6577" text-anchor="middle">Novedades_Salariales</text><path d="M552,276 L560,264" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M430,175 C450,140 470,110 490,95" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M860,44 C760,40 640,44 564,52" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="700" y="32" font-size="10.5" fill="#5a6577" text-anchor="middle">Criterios_Revision</text><path d="M564,72 C660,78 780,70 860,60" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="700" y="90" font-size="10.5" fill="#5a6577" text-anchor="middle">Reporte_Faltantes</text><path d="M470,182 C560,180 620,182 672,186" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M420,245 C520,212 620,204 674,200" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M640,236 C660,228 675,222 684,218" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M745,232 L752,262" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M890,70 C850,110 790,140 762,160" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="880" y="118" font-size="10.5" fill="#5a6577" text-anchor="end">Orden_Consolidacion</text><path d="M768,198 L860,195" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="815" y="215" font-size="10.5" fill="#5a6577" text-anchor="middle">DDJJ_Formato_Oficial</text><path d="M738,145 C780,110 840,80 870,70" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M745,290 L735,306" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><path d="M860,330 L760,338" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="810" y="322" font-size="10.5" fill="#5a6577" text-anchor="middle">Solicitud_Estado</text><path d="M760,354 L860,354" fill="none" stroke="#16202e" stroke-width="1.3" marker-end="url(#a2)"/><text x="810" y="372" font-size="10.5" fill="#5a6577" text-anchor="middle">Panel_Metricas</text></g></svg>
-  <p class="muted" style="font-size:.6em">Esquema de lectura: el diagrama oficial está en el Hito 5. P5 cruza D1, D2 y D3 por Nro_Legajo, guarda en D4 y emite el formato oficial.</p>
+  <img class="diag" src="img/tp-dfd.jpg" alt="DFD de nivel 1 del Hito 5">
+  <p class="muted" style="font-size:.6em">Diagrama del Hito 5 (Figura 2). P5 cruza D1, D2 y D3 por Nro_Legajo, guarda en D4 y emite el formato oficial.</p>
   <div class="foot"><span>6 entidades · 6 procesos · 4 demoras · balanceado con DC y TE</span><span>10</span></div>
 </section>
 
@@ -191,16 +175,7 @@
   <div class="kicker">Hito 5 · Datos</div>
   <h2>Diccionario de datos y DER</h2>
   <div class="cols">
-    <div>
-      <p><b>Nro_Legajo</b> integra legajos, clasificaciones y remuneraciones.</p>
-      <ul>
-        <li>LEGAJO 1:1 ATRIBUTO_REGULATORIO</li>
-        <li>LEGAJO 1:N CLASIFICACION_LEC ← PROYECTO_SERVICIO</li>
-        <li>LEGAJO 1:N LIQUIDACION_MENSUAL</li>
-        <li>DECLARACION_JURADA 1:N DETALLE_EMPLEADO_PROMOVIDO</li>
-        <li>DECLARACION_JURADA <b>recursiva</b>: anterior / rectificativas</li>
-      </ul>
-    </div>
+    <div><img class="diag" src="img/tp-der.jpg" alt="DER del Hito 5"><p style="font-size:.6em;margin:.3em 0 0">DER del Hito 5. <b>Nro_Legajo</b> integra legajos, clasificaciones y remuneraciones; DECLARACION_JURADA es recursiva (anterior / rectificativas).</p></div>
     <div class="box">
       <p><b>Ejemplo del DD</b></p>
       <p style="font-family:ui-monospace,Consolas,monospace;font-size:.8em;line-height:1.35">Declaracion_Jurada (ED)<br>&nbsp; Periodo_Bienio<br>&nbsp; Fecha_Generacion<br>&nbsp; Masa_Salarial_Total<br>&nbsp; Dotacion_Promedio<br>&nbsp; Detalle_Empleado_Promovido *(1,n)</p>

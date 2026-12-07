@@ -3,6 +3,12 @@ window.TP = {
   titulo: "Sistema de seguimiento y reporte del régimen LEC para Entropix S.R.L.",
   resumen: "Qué pide la cátedra, en qué estado quedó cada hito en el aula, qué falta para el jueves y cómo defenderlo oralmente.",
   bloques: [
+    { t: "h", x: "Los diagramas del grupo" },
+    { t: "p", x: "Recortes de lo que entregó el Grupo 6. Son los diagramas que tenés que poder explicar en la defensa." },
+    { t: "img", src: "img/tp-cu.jpg", cap: "Diagrama de casos de uso (Hito 3)." },
+    { t: "img", src: "img/tp-dc.jpg", cap: "Diagrama de contexto (Hito 5, Figura 1)." },
+    { t: "img", src: "img/tp-dfd.jpg", cap: "DFD de nivel 1 (Hito 5, Figura 2)." },
+    { t: "img", src: "img/tp-der.jpg", cap: "DER (Hito 5, Figura 3)." },
     { t: "h", x: "Qué es el TP" },
     { t: "p", x: "El grupo actúa como consultora (<b>Matrix Solutions S.A.</b>) contratada por <b>Entropix S.R.L.</b>, una empresa de software a medida inscripta en el <b>Régimen de Promoción de la Economía del Conocimiento</b> (Ley 27.506, modificada por la 27.570, reglamentada por el Decreto 1034/2020). El sponsor es el <b>Director General, Ing. Ramiro Ferrero</b> (en el aula hay un GPT que lo interpreta para validar entregas)." },
     { t: "p", x: "<b>Objetivo del mandato</b> (del IR aprobado): analizar cómo se genera y consolida la información que exige el régimen, para definir el alcance preliminar de un <b>sistema de seguimiento mensual y generación de reportes para la revalidación periódica</b>, identificando áreas, procesos y fuentes a relevar." },

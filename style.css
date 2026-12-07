@@ -159,3 +159,14 @@ textarea.txt { font-family: inherit; font-size: 16px; line-height: 1.5; }
 .ctx { background: var(--exam-soft); border-radius: var(--radius); padding: 12px 16px; margin: 18px 0 8px; font-size: 15.5px; }
 .hero .btn.ghost { margin-left: 8px; }
 .card.defensa .enun { font-size: 17px; }
+
+/* capturas de los apuntes */
+.fig { margin: 16px 0; }
+.fig a { display: block; }
+.fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.fig.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fig.duo figcaption { grid-column: 1 / -1; }
+.fig figcaption { font-size: 13px; color: var(--muted, #777); margin-top: 6px; }
+.solbody .fig img { max-width: 100%; }
+@media (max-width: 700px) { .fig.duo { grid-template-columns: 1fr; } }
+.fig:not(.duo) a { max-width: 760px; }

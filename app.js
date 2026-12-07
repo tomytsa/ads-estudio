@@ -202,6 +202,10 @@ function renderBloque(b) {
   if (b.t === "ol") return el(`<ol>${b.x.map(i => `<li>${i}</li>`).join("")}</ol>`);
   if (b.t === "pre") return el(`<pre class="code plain">${esc(b.x)}</pre>`);
   if (b.t === "table") return el(`<div class="tbl"><table><thead><tr>${b.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+  if (b.t === "img") {
+    const srcs = Array.isArray(b.src) ? b.src : [b.src];
+    return el(`<figure class="fig${srcs.length > 1 ? " duo" : ""}">${srcs.map(s => `<a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="${esc(b.cap || "")}" loading="lazy"></a>`).join("")}${b.cap ? `<figcaption>${b.cap}</figcaption>` : ""}</figure>`);
+  }
   if (b.t === "mc") return renderMC(b);
   if (b.t === "exam") return renderPunto(b.ref, false);
   return el(`<div></div>`);
